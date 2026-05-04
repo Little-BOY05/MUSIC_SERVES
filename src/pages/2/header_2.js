@@ -20,7 +20,7 @@ export default function Header({
       return;
     }
 
-    fetch(`/users/${userId}/playlists`)
+    fetch(`/api/users/${userId}/playlists`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const contentType = res.headers.get("content-type") || "";
@@ -49,7 +49,7 @@ export default function Header({
     }
 
     try {
-      const response = await fetch("/playlists", {
+      const response = await fetch("/api/playlists", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -85,70 +85,75 @@ export default function Header({
   };
 
   return (
-    <header className={styles.header}>
-      <nav className={styles.nav_1}>
-        <img src="./images/logo.png" alt="logo" />
-        <ul>
-          <li>
-            <a href="/" className={styles.comeback}>Вернуться на главную</a>
-          </li>
-          <li className={styles.playlistWrapper}>
-            <a
-              className="nav-link"
-              onClick={(e) => {
-                e.preventDefault();
-                setisopenplaylists(!isopenplaylists);
-              }}
-            >
-              Плейлисты
-            </a>
-            {isopenplaylists && (
-              <div className={styles.playlistPopup}>
-                <div className={styles.playlistHeader}>
-                  <button onClick={() => setisopenplaylists(false)}>✖</button>
-                </div>
+    <>
+      <header className={styles.header}>
+        <nav className={styles.nav_1}>
+          <img src="./images/logo.png" alt="logo" />
+          <ul>
+            <li>
+              <a href="/" className={styles.comeback}>Вернуться на главную</a>
+            </li>
+            <li className={styles.playlistWrapper}>
+              <a
+                className="nav-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setisopenplaylists(!isopenplaylists);
+                }}
+              >
+                Плейлисты
+              </a>
+            </li>
+            <li>
+              <a href="/third" className="nav-link">Поиск</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
 
-                <div className={styles.playlistList}>
-                  {!isCreating ? (
-                    <a className={styles.createBtn} onClick={() => setIsCreating(true)}>Создать +</a>
-                  ) : (
-                    <form className={styles.createForm} onSubmit={handleCreatePlaylist}>
-                      <input
-                        type="text"
-                        placeholder="Название плейлиста"
-                        value={newPlaylistName}
-                        onChange={(e) => setNewPlaylistName(e.target.value)}
-                        autoFocus
-                      />
-                      <button id="Create" type="submit">Создать</button>
-                      <a id="Create_btn" type="button" onClick={() => setIsCreating(false)}>Отмена</a>
-                    </form>
-                  )}
+      {isopenplaylists && (
+        <div className={styles.playlistOverlay} onClick={() => setisopenplaylists(false)}>
+          <div className={styles.playlistPopup} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.playlistHeader}>
+              <button onClick={() => setisopenplaylists(false)}>✖</button>
+            </div>
 
-                  {Array.isArray(playlists) && playlists.length > 0 ? (
-                    playlists.map((pl) => (
-                      <div
-                        key={pl.id}
-                        className={styles.playlistItem}
-                        onClick={() => handleSelectPlaylist(pl)}
-                      >
-                        {pl.name}
-                      </div>
-                    ))
-                  ) : (
-                    <div className={styles.emptyInfo}>
-                      {userId ? "Плейлистов пока нет" : "Нет выбранного пользователя"}
-                    </div>
-                  )}
+            <div className={styles.playlistList}>
+              {!isCreating ? (
+                <a className={styles.createBtn} onClick={() => setIsCreating(true)}>Создать +</a>
+              ) : (
+                <form className={styles.createForm} onSubmit={handleCreatePlaylist}>
+                  <input
+                    type="text"
+                    placeholder="Название плейлиста"
+                    value={newPlaylistName}
+                    onChange={(e) => setNewPlaylistName(e.target.value)}
+                    autoFocus
+                  />
+                  <button type="submit">Создать</button>
+                  <a onClick={() => setIsCreating(false)}>Отмена</a>
+                </form>
+              )}
+
+              {Array.isArray(playlists) && playlists.length > 0 ? (
+                playlists.map((pl) => (
+                  <div
+                    key={pl.id}
+                    className={styles.playlistItem}
+                    onClick={() => handleSelectPlaylist(pl)}
+                  >
+                    {pl.name}
+                  </div>
+                ))
+              ) : (
+                <div className={styles.emptyInfo}>
+                  {userId ? "Плейлистов пока нет" : "Нет выбранного пользователя"}
                 </div>
-              </div>
-            )}
-          </li>
-          <li>
-            <a href="/third" className="nav-link">Поиск</a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -2,7 +2,7 @@ import styles from "./second_page.module.scss";
 
 export default function Footer(){
     return(
-        <footer id="contacts">
+        <footer id="contacts" className={styles.footer}>
     		<div className={styles.footerContainer}>
       			<div className={styles.footerColumn}>
         		<h2>Music For Everyone</h2>

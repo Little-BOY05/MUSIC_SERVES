@@ -51,24 +51,32 @@
 	}
 }
 
+.header {
+  width: 100%;
+  background-color: black;
+}
+
 .startInfo {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: 60vh; /* чтобы блок занимал центр экрана */
+  min-height: 60vh;
   gap: 16px;
 
   h2 {
-    font-size: 28px;
+    font-size: 32px;
+    font-weight: 800;
     color: #36ce2a;
+    letter-spacing: -0.5px;
   }
 
   p {
-    font-size: 18px;
-    color: #e0e0e0;
-    max-width: 600px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    line-height: 1.6;
   }
 }
 
@@ -124,9 +132,11 @@
 
 /* Элемент списка */
 .suggestionItem {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 12px 16px;
+  padding: 8px 16px;
   background: transparent;
   color: #fff;
   text-align: left;
@@ -140,11 +150,39 @@
   }
 }
 
+.suggestionThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.suggestionText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Нет результатов */
 .noResults {
   padding: 12px 16px;
   color: #aaa;
   text-align: center;
+}
+
+/* Заголовок группы (YouTube) */
+.suggestionGroup {
+  padding: 6px 16px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgb(54, 206, 42);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
 
@@ -180,21 +218,22 @@
 			/* кнопка "Выбрать альбом" по центру внутри колонки */
 			.Choose_album {
 				width: 220px;
-				height: 55px;
-				padding: 10px 18px;
+				height: 52px;
+				padding: 0 18px;
 				border-radius: 30px;
-				background: #1f1f1f;
+				background: linear-gradient(135deg, rgb(54,206,42) 0%, rgb(36,160,28) 100%);
 				color: white;
 				border: none;
 				cursor: pointer;
 				transition: all 0.3s ease;
-				align-self: center; /* центрируем кнопку */
-				font-size: 20px;
-
+				align-self: center;
+				font-size: 17px;
+				font-weight: 700;
+				box-shadow: 0 4px 16px rgba(54,206,42,0.2);
 
 				&:hover {
-					background-color: rgb(179, 179, 179);
 					transform: translateY(-3px);
+					box-shadow: 0 8px 24px rgba(54,206,42,0.35);
 				}
 			}
 
@@ -214,22 +253,24 @@
 				display: inline-flex;
 				justify-content: flex-start;
 				align-items: center;
-				background: none; /* зеленый фон */
-				color:rgb(54, 206, 42);                 /* черный текст для контраста */
-				padding: 8px 14px;
-				border-radius: 8px;
-				border: none;
+				background: rgba(54,206,42,0.08);
+				color: rgb(54, 206, 42);
+				padding: 10px 18px;
+				border-radius: 10px;
+				border: 1px solid rgba(54,206,42,0.2);
 				text-align: left;
 				cursor: pointer;
 				font-weight: 700;
-				font-size: 20px;
-				transition: background 0.18s ease, transform 0.18s ease;
-				align-self: flex-start; /* прижать к левому краю */
+				font-size: 18px;
+				transition: all 0.2s ease;
+				align-self: flex-start;
 
 				&:hover {
-					background: #36b631;
+					background: rgb(54, 206, 42);
 					color: #fff;
+					border-color: transparent;
 					transform: translateY(-2px);
+					box-shadow: 0 6px 18px rgba(54,206,42,0.25);
 				}
 			}
 		}
@@ -305,17 +346,22 @@
 			}
 
 			.trackButton {
-				padding: 10px 18px;
-				border-radius: 8px;
-				background: #1f1f1f;
-				color: white;
-				border: none;
+				padding: 12px 20px;
+				border-radius: 10px;
+				background: linear-gradient(135deg, rgb(32,32,32) 0%, rgb(22,22,22) 100%);
+				color: rgba(255,255,255,0.85);
+				border: 1px solid rgba(255,255,255,0.06);
 				cursor: pointer;
-				transition: all 0.3s ease;
+				transition: all 0.25s ease;
+				text-align: left;
+				font-size: 15px;
 
 				&:hover {
-					background-color: rgb(179, 179, 179);
-					transform: translateY(-3px);
+					background: linear-gradient(135deg, rgb(54,206,42) 0%, rgb(36,160,28) 100%);
+					color: white;
+					border-color: transparent;
+					transform: translateY(-2px);
+					box-shadow: 0 6px 18px rgba(54,206,42,0.25);
 				}
 			}
 
@@ -345,10 +391,17 @@
 	max-width: 400px;
 	width: 100%;
 	height: auto;
-	border-radius: 10px;
+	border-radius: 20px;
 	object-fit: cover;
 	margin: 0 auto;
 	display: block;
+	box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+	&:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 20px 56px rgba(0,0,0,0.6);
+	}
 }
 
 

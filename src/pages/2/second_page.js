@@ -5,9 +5,7 @@ import Footer from "./footer_2.js";
 import { useLocation } from "react-router-dom";
 
 export default function Second_page(){
-        const [playlists, setPlaylists] = useState([
-            { id: 1, name: "Понравившееся", tracks: [] }
-        ]);
+        const [playlists, setPlaylists] = useState([]);
     
         const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
         const selectedPlaylist = playlists.find(pl => pl.id === selectedPlaylistId);
